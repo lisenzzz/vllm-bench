@@ -1,0 +1,16 @@
+global:
+  scrape_interval: 2s        # 压测观察用，抓密一点才看得清瞬时变化
+  evaluation_interval: 5s
+
+scrape_configs:
+  # vLLM 自带的 Prometheus 指标（关键：num_requests_running / waiting、
+  # gpu_cache_usage_perc、time_to_first_token_seconds、time_per_output_token_seconds）
+  - job_name: vllm
+    static_configs:
+      - targets: ["localhost:8000"]
+    metrics_path: /metrics
+
+  # GPU 硬件指标（DCGM 起不来就删掉这段，用 gpu_sampler.py）
+  - job_name: dcgm
+    static_configs:
+      - targets: ["localhost:9400"]
